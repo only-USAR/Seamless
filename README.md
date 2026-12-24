@@ -1,41 +1,43 @@
 # Seamless
 
-**Sword of the Sea on processors without AVX2**
+Makes [Sword of the Sea](https://store.steampowered.com/app/2453160/) run on CPUs without AVX2. Fixes this error:
 
 > 8002: This game requires a CPU with AVX2 support, and may not run on this machine.
 
-On older processors, [Sword of the Sea](https://store.steampowered.com/app/2453160/) shows this message and closes. With Seamless, the journey begins there, too: it replaces the missing processor instructions with older ones that do the same, in memory, each time the game starts.
+The game is compiled for AVX2, so it uses instructions that older CPUs don't have. Seamless replaces them with older ones in memory every time the game starts.
 
-It works on processors with AVX, but without AVX2: Intel Core 2nd and 3rd generation, i7-3930K, i7-4930K, Xeon E3/E5 v1 and v2, AMD FX and similar. So far, the beginning of the game has been played on Ivy Bridge, at 50 to 60 FPS from a hard disk. The others were only tested in an emulator.
+Your CPU still needs AVX. That means Intel Core 2nd or 3rd gen, i7-3930K, i7-4930K, Xeon E3/E5 v1 or v2, AMD FX or similar.
 
-Only the Steam version has been tested. Epic and GOG should work the same way.
+Tested with the Steam version on Ivy Bridge: 50–60 FPS, even from an HDD, but only the beginning of the game so far. Other CPUs were only tested in an emulator. Epic and GOG should work too, but are untested.
 
 ## Installation
 
-1. Download the ZIP file from the [releases page](../../releases).
+1. Download the ZIP from the [releases page](../../releases).
 2. In Steam, right-click the game and choose *Manage → Browse local files*.
-3. Extract the ZIP file into this folder, so that `version.dll` is next to `SwordOfTheSea.exe`. The ZIP contains this DLL twice: for the launcher and for the game itself.
+3. Extract the ZIP into this folder, so that `version.dll` is next to `SwordOfTheSea.exe`.
 4. Start the game as usual.
 
-To remove the patch, delete `version.dll` and the `seamless` files here and in `Surfer\Binaries\Win64`.
+The ZIP has two copies of `version.dll`, one for the launcher and one for the game itself.
 
-If something does not work, open an issue and attach `seamless.log` from `Surfer\Binaries\Win64`.
+To uninstall, delete `version.dll` and the `seamless` files in this folder and in `Surfer\Binaries\Win64`.
+
+If it doesn't work, open an [issue](../../issues) and attach `seamless.log` from `Surfer\Binaries\Win64`.
 
 ## Is it safe?
 
-- The game's files and its copy protection stay untouched. You need your own copy of the game.
-- No installer, no network access, no administrator rights. It only writes a short log.
-- Only the last digit of some calculations can differ ([why](docs/how-it-works.md#the-one-difference)).
-- Some virus scanners distrust any `version.dll` in a game folder. That is how Windows loads the patch.
+- It doesn't touch the game files or the DRM. You still need to own the game.
+- No installer, no network access, no admin rights. It only writes a short log.
+- The game logic stays the same. Only the last digit of some calculations can differ ([why](docs/how-it-works.md#the-one-difference)).
+- Some antivirus programs don't like a `version.dll` in a game folder, because malware can be loaded the same way. If in doubt, build it yourself.
 
-Read [how it works](docs/how-it-works.md) and [how it was tested](docs/testing.md), or build it yourself.
+More details: [how it works](docs/how-it-works.md) and [how it was tested](docs/testing.md).
 
 ## Build
 
-Install [Visual Studio](https://visualstudio.microsoft.com/downloads/) 2022 or newer with *Desktop development with C++* and double-click `build.bat`. The result is in `build\package`.
+Install [Visual Studio](https://visualstudio.microsoft.com/downloads/) 2022 or newer with *Desktop development with C++* and run `build.bat`. The result is in `build\package`.
 
 ## Licence
 
-[MIT](LICENSE). Contains [Zydis](https://github.com/zyantific/zydis) 4.1.0 by Florian Bernd and Joel Höner ([MIT](third_party/zydis/LICENSE)). Unofficial, not connected with Giant Squid.
+[MIT](LICENSE). Contains [Zydis](https://github.com/zyantific/zydis) 4.1.0 by Florian Bernd and Joel Höner ([MIT](third_party/zydis/LICENSE)). Unofficial, not affiliated with Giant Squid.
 
 Built with Claude Opus 5.6.
