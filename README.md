@@ -8,6 +8,8 @@ On older processors, [Sword of the Sea](https://store.steampowered.com/app/24531
 
 It works on processors with AVX, but without AVX2: Intel Core 2nd and 3rd generation, i7-3930K, i7-4930K, Xeon E3/E5 v1 and v2, AMD FX and similar. So far, the beginning of the game has been played on Ivy Bridge, at 50 to 60 FPS from a hard disk. The others were only tested in an emulator.
 
+Only the Steam version has been tested. Epic and GOG should work the same way.
+
 ## Installation
 
 1. Download the ZIP file from the [releases page](../../releases).
