@@ -1,0 +1,24 @@
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     PATCH_VERSION_NUMBERS
+PRODUCTVERSION  PATCH_VERSION_NUMBERS
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Runs Sword of the Sea on CPUs without AVX2"
+            VALUE "FileVersion",     PATCH_VERSION
+            VALUE "OriginalFilename", "version.dll"
+            VALUE "ProductName",     "Seamless (unofficial patch for Sword of the Sea)"
+            VALUE "ProductVersion",  PATCH_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 0x04B0
+    END
+END

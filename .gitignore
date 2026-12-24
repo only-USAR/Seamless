@@ -1,0 +1,11 @@
+# Build output. It contains local paths; do not publish it.
+/build/
+/out/
+/.vs/
+*.user
+
+# Files of the game and of the patch do not belong in the source.
+*.exe
+*.dll
+*.pdb
+*.log
